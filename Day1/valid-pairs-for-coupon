@@ -1,0 +1,10 @@
+function valid_for_coupon(values)
+    for i = 0 to values.length - 1
+        amount = values[i]
+        for j = i + 1 to values.length - 1
+            if amount + values[j] == 100
+                return "valid for coupon"
+    return "Not valid for coupon"
+
+values = [20, 70, 40, 60]
+valid_for_coupon(values);
