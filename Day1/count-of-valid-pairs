@@ -1,0 +1,13 @@
+function no_of_valid_pairs(values, target)
+    count = 0
+    for i = 0 to values.length - 1
+        amount = values[i]
+        for j = i + 1 to values.length - 1
+            if amount + values[j] == target
+                count = count + 1
+    return count
+
+values = [20, 70, 40, 60]
+target = 80
+print(no_of_valid_pairs(values, target))
+  
