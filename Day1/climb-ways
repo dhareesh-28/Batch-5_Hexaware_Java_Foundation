@@ -1,0 +1,12 @@
+function climb_ways(n)
+    if (n <= 1)
+        return 1
+
+    ways = new array of size n + 1
+    ways[0] = 1
+    ways[1] = 1
+
+    for i = 2 to n
+        ways[i] = ways[i - 1] + ways[i - 2]
+
+    return ways[n]
