@@ -1,0 +1,70 @@
+
+//UNDERSTANDING:
+
+1. Set a starting baseline (Before checking any batch):
+
+      best_score = -1 (Think of this as the "score to beat").
+      
+      best_batch = None (No winner yet).
+      
+      Why -1? Because even a terrible batch with 0 points is better than nothing (None), and 0 is greater than -1.
+
+2. Check the first open batch:
+
+      Calculate its score (anywhere from 0 to 4 points).
+      
+      Ask: Is this batchs score strictly greater than best_score? (score > best_score)
+      
+      Since best_score is -1, the very first open batch automatically becomes the temporary winner (best_batch = batch.id), and its score becomes the new best_score.
+
+3. Compare the rest of the batches against the current leader:
+
+      Move to the next open batch and calculate its score.
+      
+      If score > best_score: It beats the current leader! Update best_score to this new higher score, and replace best_batch with this batch ID.
+      
+      If score == best_score (A Tie): It does not replace the leader (because > requires strictly more points, not equal). The earlier batch keeps the crown.
+      
+      If score < best_score: Ignore it and move on.
+
+4. Finish the loop:
+
+      After checking the last batch in the list, whatever ID is sitting in best_batch is returned as the final winner.
+
+
+
+
+
+
+
+// pseudo code
+
+function recommend(batches, course, session, max_size)
+    best_batch = None
+    best_score = -1
+
+    for each batch in batches
+        if batch.enrolled >= batch.capacity
+            continue
+
+        score = 0
+
+      
+        if batch.course == course
+            score = score + 2
+
+        if batch.session == session
+            score = score + 1
+
+        available_seats = batch.capacity - batch.enrolled
+        if available_seats <= max_size
+            score = score + 1
+
+        
+        if score > best_score
+            best_score = score
+            best_batch = batch.id
+
+    return best_batch
+
+
