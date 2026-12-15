@@ -1,0 +1,88 @@
+1. Node Class
+CLASS Node
+
+    name
+    left = NULL
+    right = NULL
+
+    CONSTRUCTOR(name)
+        SET this.name = name
+        SET left = NULL
+        SET right = NULL
+
+END CLASS
+
+
+
+
+2. Recursive Insert Function
+FUNCTION insert(node, name)
+
+    IF node IS NULL THEN
+        RETURN NEW Node(name)
+    END IF
+
+    IF name < node.name THEN
+        node.left = insert(node.left, name)
+
+    ELSE IF name > node.name THEN
+        node.right = insert(node.right, name)
+
+    ELSE
+        RETURN node
+    END IF
+
+    RETURN node
+
+END FUNCTION
+
+
+
+
+3. Count Nodes
+FUNCTION count_nodes(root)
+
+    IF root IS NULL THEN
+        RETURN 0
+    END IF
+
+    RETURN 1 + count_nodes(root.left) + count_nodes(root.right)
+
+END FUNCTION
+
+
+
+
+4. Calculate Height
+FUNCTION height(root)
+
+    IF root IS NULL THEN
+        RETURN -1
+    END IF
+
+    left_height = height(root.left)
+    right_height = height(root.right)
+
+    RETURN 1 + MAX(left_height, right_height)
+
+END FUNCTION
+
+
+
+
+5. Insert Seven Course Categories
+root = NULL
+
+categories = [
+    "Java",
+    "Cloud",
+    "Python",
+    "AI",
+    "Mobile",
+    "Web",
+    "Database"
+]
+
+FOR EACH category IN categories
+    root = insert(root, category)
+END FOR
