@@ -1,0 +1,22 @@
+-- ACTIVITY 
+-- 1. Yourname=>upper and lower + length of your name
+select UPPER('Dhareesh B') as UpperName, LOWER('Dhareesh B') as LowerName, CHAR_LENGTH('Dhareesh B') as NameLength;
+
+
+-- Your emailed =>left 5 characters of it and the vice versa on right
+select left('dhareesh@gmail.com', 5) as Left5Chars, right('dhareesh@gmail.com', 5) as Right5Chars;
+
+
+
+-- Jurassic World=>world =use substring and join that with Hello  to get hello world
+select CONCAT('Hello ', SUBSTRING('Jurassic World', 10, 5)) as Result;
+
+
+
+-- Jurassic Park=>Locate s in Jurassic
+select  LOCATE('s', 'Jurassic Park') as First_S_Position, LOCATE('s', 'Jurassic Park') as Second_S_Position;
+
+
+
+-- Meet Lora = replace lora to Alexa
+select replace('Meet Lora', 'Lora', 'Alexa') as Result;
