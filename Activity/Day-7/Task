@@ -1,0 +1,52 @@
+create database gym_membership;
+use gym_membership;
+
+-- Create Member Table
+create table Member (member_id INT auto_increment  primary key, name varchar(50) not null,
+email varchar(50) unique,plan varchar(20) default 'Basic',age int check (age >= 16));
+
+-- Create Visit table
+create table Visit (
+    member_id INT, visit_date DATE,
+    primary key (member_id, visit_date), foreign key (member_id) references Member(member_id));
+
+
+-- Add phone column
+alter table Member add column phone varchar(15);
+
+
+--Insert Member records
+insert into Member (name, email, age, phone) values
+('Asha', 'asha@mail.com', 25, '9000000001'),
+('Bala', 'bala@mail.com', 30, '9000000002'),
+('Chitra', 'chitra@mail.com', 22, '9000000003');
+
+
+-- Insert Visit records
+insert into Visit (member_id, visit_date) values
+(1, '2026-02-01'),
+(1, '2026-02-02'),
+(2, '2026-02-01'),
+(3, '2026-02-03');
+
+
+--  Update Bala's plan
+update Member set plan = 'Premium' where name = 'Bala';
+
+
+-- Delete Chitra's visit
+delete from Visit where member_id = 3;
+
+
+-- Display Member table
+select * from Member;
+
+
+-- Display Visit table
+select * from Visit;
+
+
+-- Generate visit report
+select m.name, COUNT(v.visit_date) as visit_count from Member m
+left join Visit v on m.member_id = v.member_id
+group by  m.member_id, m.name order by  m.name;
