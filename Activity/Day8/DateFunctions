@@ -1,0 +1,54 @@
+CREATE DATABASE IF NOT EXISTS Emp_db;
+USE Emp_db;
+
+CREATE TABLE Employee_Details (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    joining_date DATE,
+    date_of_birth DATE
+);
+
+INSERT INTO Employee_Details VALUES
+(1, 'Arun', '2022-05-10', '1995-03-15'),
+(2, 'Priya', '2023-08-15', '1998-07-20'),
+(3, 'Kumar', '2024-01-20', '1996-11-25'),
+(4, 'Divya', '2025-06-05', '2000-02-10');
+
+
+
+-- Display the month name of each employee's date of birth.
+select emp_name, date_format(date_of_birth, '%M') as birth_month from Employee_details;
+
+
+-- Display joining date in DD-MM-YYYY format.
+select emp_name, date_format(joining_date, '%d-%m-%Y') as format_date from Employee_Details;
+
+
+-- Calculate the number of days each employee has worked.
+select emp_name, datediff(curdate(),joining_date) as no_of_days_worked from Employee_details;
+
+
+-- Calculate employee experience in completed years.
+select emp_name, timestampdiff(year, joining_date, curdate()) as exp_in_years from Employee_Details;
+
+
+-- Calculate the probation completion date after 6 months.
+select date_add(joining_date, Interval 6 month) from Employee_Details;
+ 
+ -- Find employees who joined in 2024.
+select * from Employee_Details where year(joining_date) = 2024;
+ 
+ -- Find the last day of each employee's joining month.
+select  emp_name, last_day(joining_date) as last_day_of_joining_month from Employee_Details;
+ 
+ 
+ -- Calculate the number of months between joining date and today.
+select emp_name, timestampdiff(month, joining_date, curdate()) as months_worked from Employee_Details;
+ 
+ 
+ -- Display the joining quarter of each employee.
+select emp_name, quarter(joining_date) as joining_quarter from Employee_Details;
+ 
+ 
+ -- Display employees who joined during the third quarter.
+select * from Employee_Details where quarter(joining_date)=3;
