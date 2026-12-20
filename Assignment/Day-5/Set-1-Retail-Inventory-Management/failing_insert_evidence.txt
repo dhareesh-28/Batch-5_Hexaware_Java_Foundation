@@ -1,0 +1,25 @@
+-- Duplicate key.
+21:19:28	
+INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES ('P101', 'Duplicate Laptop', 1, 1)	
+Error Code: 1062. Duplicate entry 'P101' for key 'products.PRIMARY'	0.016 sec
+
+
+-- Missing parent.
+21:21:28	
+INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES ('P999', 'Orphan Product', 999, 1)	
+Error Code: 1452. Cannot add or update a child row: a foreign key constraint fails (`retail_inventory`.`products`, CONSTRAINT `fk_products_categories` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)	0.015 sec
+
+
+
+-- Negative quantity.
+21:22:21	
+INSERT INTO inventory (sku, warehouse_id, quantity, reorder_level) VALUES ('P101', 1, -5, 5)	
+Error Code: 3819. Check constraint 'chk_inventory_quantity' is violated.	0.032 sec
+
+
+
+-- NULL in mandatory supplier_name violates NOT NULL.
+21:22:27	
+INSERT INTO suppliers (supplier_name, supplier_phone) VALUES (NULL, '9876599999')	
+Error Code: 1048. Column 'supplier_name' cannot be null	0.015 sec
+
