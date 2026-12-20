@@ -1,3 +1,4 @@
+-- 3.Inserting rows
 -- 10 suppliers
 insert into suppliers (supplier_id, supplier_name, supplier_phone) values
 (1, 'ABC Suppliers', '9876500001'),
@@ -78,3 +79,36 @@ union all
 select 'products', count(*) from products
 union all
 select 'inventory', count(*) from inventory;
+
+
+
+-- 4. Update and Delete
+-- A. Correct supplier phone number: view before, update, view after.
+SELECT supplier_id, supplier_name, supplier_phone
+FROM suppliers
+WHERE supplier_id = 1;
+
+UPDATE suppliers
+SET supplier_phone = '9000012345'
+WHERE supplier_id = 1;
+
+SELECT supplier_id, supplier_name, supplier_phone
+FROM suppliers
+WHERE supplier_id = 1;
+
+-- B. Remove discontinued SKU P110.
+SELECT p.sku, p.product_name, i.warehouse_id, i.quantity
+FROM products AS p
+LEFT JOIN inventory AS i ON i.sku = p.sku
+WHERE p.sku = 'P110';
+
+-- Remove dependent inventory row first, then the product.
+DELETE FROM inventory
+WHERE sku = 'P110';
+
+DELETE FROM products
+WHERE sku = 'P110';
+
+-- Confirm the SKU is gone.
+SELECT * FROM products WHERE sku = 'P110';
+SELECT * FROM inventory WHERE sku = 'P110';
